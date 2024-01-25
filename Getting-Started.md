@@ -54,5 +54,5 @@ Rails.application.config.after_initialize do
 end
 ```
 
-After initializing Rails, the three base classes ApplicatoinController, ApplicationRecord, and ApplicationMailer are loaded
+After initializing Rails, the three base classes `ApplicatoinController`, `ApplicationRecord`, and `ApplicationMailer` are loaded
 This means that all controller, model and mailer methods are traced by default
