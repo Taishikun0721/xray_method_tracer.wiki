@@ -42,6 +42,7 @@ Tracing a base class traces the methods of all classes that inherit from that ba
 
 ### Create a configuration file under `config/initializers`
 ``` ruby
+# config/initializers/xray_method_tracer.rb
 require 'xray_method_tracer'
 
 Rails.application.config.after_initialize do
