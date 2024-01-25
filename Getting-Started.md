@@ -51,7 +51,6 @@ Rails.application.config.after_initialize do
   base_klasses = [BaseService, BaseUsecase]
   klasses = [Human, Bird, Fish]
   XRayMethodTracer.trace(base_klasses, klasses)
-  end
 end
 ```
 
