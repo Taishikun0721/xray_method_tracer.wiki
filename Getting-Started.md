@@ -40,6 +40,9 @@ Tracing a base class traces the methods of all classes that inherit from that ba
 
 ## Rails
 
+### Setup aws-xray-sdk
+To use `xray-method-tracer`, you need to setup [aws-xray-sdk](https://github.com/aws/aws-xray-sdk-ruby)
+
 ### Create a configuration file under `config/initializers`
 ``` ruby
 # config/initializers/xray_method_tracer.rb
