@@ -20,20 +20,20 @@ user_config = {
 }
 
 XRay.recorder.configure(user_config)
-XRayMethodTracer.trace(klasses: [Main])
+XRayMethodTracer.new(klasses: [Main]).trace
 
 puts Main.new.hello_world
 ```
 
 ### Tracing multiple classes
 ``` ruby
-XRayMethodTracer.trace(klasses: [Main, Main2, Main3])
+XRayMethodTracer.new(klasses: [Main, Main2, Main3]).trace
 ```
 
 
 ### Trace base class
 ``` ruby
-XRayMethodTracer.trace(base_klasses: [BaseService])
+XRayMethodTracer.new(base_klasses: [BaseService]).trace
 ```
 
 Tracing a base class traces the methods of all classes that inherit from that base class
@@ -43,15 +43,16 @@ Tracing a base class traces the methods of all classes that inherit from that ba
 ### Create a configuration file under `config/initializers`
 ``` ruby
 # config/initializers/xray_method_tracer.rb
+# frozen_string_literal: true
+
 require 'xray_method_tracer'
 
 Rails.application.config.after_initialize do
   Rails.application.eager_load!
-
-  base_klasses = [BaseService, BaseUsecase]
-  klasses = [Human, Bird, Fish]
-  XRayMethodTracer.trace(base_klasses, klasses)
+  XRayMethodTracer.path_prefix = '/app'
+  XRayMethodTracer.new(base_klasses: [ApplicationController, ApplicationRecord, ApplicationMailer]).trace unless Rails.env.test?
 end
+
 ```
 
 After initializing Rails, the three base classes `ApplicatoinController`, `ApplicationRecord`, and `ApplicationMailer` are loaded
