@@ -18,9 +18,5 @@ end
 
 ```
 
-After initializing Rails, the three base classes `ApplicatoinController`, `ApplicationRecord`, and `ApplicationMailer` are loaded
-This means that all controller, model and mailer methods are traced by default
-
-
 If you are using Docker or similar and have specified a specific branch name in `WORKDIR`, use `XRayMethodTracer.path_prefix = '/app'`!
 By default, it traces methods under `app/models` and `app/controllers`, which is the standard Rails directory structure
