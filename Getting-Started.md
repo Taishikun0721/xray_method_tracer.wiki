@@ -11,10 +11,13 @@ To use `xray-method-tracer`, you need to setup [aws-xray-sdk](https://github.com
 require 'xray_method_tracer'
 
 Rails.application.config.after_initialize do
-  Rails.application.eager_load!
-  XRayMethodTracer.path_prefix = '/app'
-  XRayMethodTracer.new(base_klasses: [ApplicationController, ApplicationRecord, ApplicationMailer]).trace unless Rails.env.test?
+  unless Rails.env.test?
+    Rails.application.eager_load!
+    XRayMethodTracer.path_prefix = '/app'
+    XRayMethodTracer.new(base_klasses: [ApplicationController, ApplicationRecord, ApplicationMailer]).trace
+  end
 end
+
 
 ```
 
